@@ -14,10 +14,12 @@ Safety: patch-test a drop on your inner wrist, wait 24 hours, and do not wear it
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
         handle.write(RECIPE + "\n")
     print(RECIPE)
+    print(f"({len(RECIPE)} characters)")
 
 
 if __name__ == "__main__":
